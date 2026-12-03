@@ -82,18 +82,19 @@ button { cursor: pointer; }
 
 .theme-button {
   position: relative;
+  display: grid;
+  place-items: center;
+  color: #2daeb1;
 }
 
-.theme-button::before {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  left: 12px;
-  top: 12px;
-  border: 2px solid #2daeb1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--surface);
+.theme-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .hero {
