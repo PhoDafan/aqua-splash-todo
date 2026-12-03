@@ -150,12 +150,16 @@ taskList.addEventListener("click", (event) => {
     } else {
       item.querySelector(".task-content").appendChild(descriptionInput);
     }
-    taskActions.innerHTML = `
+    taskActions.hidden = true;
+    const editControls = document.createElement("div");
+    editControls.className = "edit-controls";
+    editControls.innerHTML = `
       <button class="save-button" type="button" aria-label="Lưu công việc">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5V3Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
-        <span>Lưu</span>
+        <span>Lưu thay đổi</span>
       </button>
     `;
+    item.querySelector(".task-content").appendChild(editControls);
     titleInput.focus();
     titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
   }

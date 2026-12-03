@@ -363,8 +363,13 @@ h1 {
 }
 
 .task-item.editing .task-actions {
-  align-self: center;
-  opacity: 1;
+  display: none;
+}
+
+.edit-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 2px;
 }
 
 .save-button {
@@ -372,8 +377,8 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 0;
   border-radius: 9px;
   color: white;
