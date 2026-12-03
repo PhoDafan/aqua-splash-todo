@@ -1,4 +1,4 @@
-# Aqua Công Việc
+# Aqua Todo
 
 Một ứng dụng to-do list đơn giản với giao diện Aqua Splash.
 
