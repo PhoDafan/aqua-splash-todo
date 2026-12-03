@@ -50,13 +50,13 @@ function render() {
 
   taskList.innerHTML = visibleTasks.map((task) => `
     <li class="task-item ${task.completed ? "completed" : ""}" data-id="${task.id}">
-      <button class="check-button" type="button" aria-label="${task.completed ? "Bo danh dau hoan thanh" : "Danh dau hoan thanh"}"></button>
+      <button class="check-button" type="button" aria-label="${task.completed ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành"}"></button>
       <span class="task-title">${escapeHtml(task.title)}</span>
       <div class="task-actions">
-        <button class="action-button edit" type="button" aria-label="Sua">
+        <button class="action-button edit" type="button" aria-label="Sửa">
           <svg viewBox="0 0 24 24"><path d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20Z"/></svg>
         </button>
-        <button class="action-button delete" type="button" aria-label="Xoa">
+        <button class="action-button delete" type="button" aria-label="Xóa">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
         </button>
       </div>
@@ -69,7 +69,7 @@ function render() {
   const percentage = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
 
   progressText.textContent = `${percentage}%`;
-  progressCount.textContent = `${completed} of ${tasks.length}`;
+  progressCount.textContent = `${completed} trên ${tasks.length}`;
   progressRing.style.setProperty("--progress", `${percentage * 3.6}deg`);
   document.querySelector("#allCount").textContent = tasks.length;
   document.querySelector("#activeCount").textContent = tasks.length - completed;
@@ -81,7 +81,7 @@ taskForm.addEventListener("submit", (event) => {
   const title = taskInput.value.trim();
   if (!title) {
     taskInput.focus();
-    showToast("Please enter a task");
+    showToast("Vui lòng nhập công việc");
     return;
   }
 
@@ -93,7 +93,7 @@ taskForm.addEventListener("submit", (event) => {
   taskInput.value = "";
   saveTasks();
   render();
-  showToast("Task added");
+  showToast("Đã thêm công việc");
 });
 
 taskList.addEventListener("click", (event) => {
@@ -106,14 +106,14 @@ taskList.addEventListener("click", (event) => {
     task.completed = !task.completed;
     saveTasks();
     render();
-    showToast(task.completed ? "Task completed" : "Task reopened");
+    showToast(task.completed ? "Đã hoàn thành công việc" : "Đã mở lại công việc");
   }
 
   if (event.target.closest(".delete")) {
     tasks = tasks.filter((entry) => entry.id !== task.id);
     saveTasks();
     render();
-    showToast("Task deleted");
+    showToast("Đã xóa công việc");
   }
 
   if (event.target.closest(".edit")) {
@@ -123,7 +123,7 @@ taskList.addEventListener("click", (event) => {
     input.value = task.title;
     input.maxLength = 120;
     input.autocomplete = "off";
-    input.setAttribute("aria-label", "Ten cong viec");
+    input.setAttribute("aria-label", "Tên công việc");
     titleElement.replaceWith(input);
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
@@ -137,13 +137,13 @@ taskList.addEventListener("change", (event) => {
   const title = event.target.value.trim();
   if (!title) {
     event.target.value = task.title;
-    showToast("Task name cannot be empty");
+    showToast("Tên công việc không được để trống");
     return;
   }
   task.title = title;
   saveTasks();
   render();
-  showToast("Task updated");
+  showToast("Đã cập nhật công việc");
 });
 
 taskList.addEventListener("keydown", (event) => {

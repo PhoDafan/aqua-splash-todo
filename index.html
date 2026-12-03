@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#102f34" />
-    <title>Aqua Todo</title>
+    <title>Aqua Công Việc</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
@@ -17,41 +17,41 @@
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8.5 12.2l2.2 2.2 5-5M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
           </span>
-          <span>Aqua Todo</span>
+          <span>Aqua Công Việc</span>
         </div>
-        <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Chuyen giao dien"></button>
+        <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Chuyển giao diện"></button>
       </header>
 
       <section class="hero">
         <div>
           <p class="eyebrow" id="todayLabel"></p>
-          <h1>My Tasks</h1>
+          <h1>Công Việc Của Tôi</h1>
         </div>
-        <div class="progress-card" aria-label="Tien do cong viec">
+        <div class="progress-card" aria-label="Tiến độ công việc">
           <div class="progress-ring" id="progressRing">
             <span id="progressText">0%</span>
           </div>
           <div class="progress-copy">
-            <strong id="progressCount">0 of 0</strong>
-            <span>completed</span>
+            <strong id="progressCount">0 trên 0</strong>
+            <span>đã hoàn thành</span>
           </div>
         </div>
       </section>
 
       <form class="task-form" id="taskForm">
-        <label class="sr-only" for="taskInput">Ten cong viec</label>
-        <input id="taskInput" type="text" maxlength="120" placeholder="What needs to be done?" autocomplete="off" />
-        <button class="add-button" type="submit" aria-label="Them cong viec">
+        <label class="sr-only" for="taskInput">Tên công việc</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="Công việc cần làm là gì?" autocomplete="off" />
+        <button class="add-button" type="submit" aria-label="Thêm công việc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Add Task</span>
+          <span>Thêm Việc</span>
         </button>
       </form>
 
       <section class="list-section">
-        <div class="filter-row" role="tablist" aria-label="Loc cong viec">
-          <button class="filter-button active" type="button" data-filter="all" role="tab">All <span id="allCount">0</span></button>
-          <button class="filter-button" type="button" data-filter="active" role="tab">Active <span id="activeCount">0</span></button>
-          <button class="filter-button" type="button" data-filter="completed" role="tab">Completed <span id="completedCount">0</span></button>
+        <div class="filter-row" role="tablist" aria-label="Lọc công việc">
+          <button class="filter-button active" type="button" data-filter="all" role="tab">Tất Cả <span id="allCount">0</span></button>
+          <button class="filter-button" type="button" data-filter="active" role="tab">Đang Làm <span id="activeCount">0</span></button>
+          <button class="filter-button" type="button" data-filter="completed" role="tab">Hoàn Thành <span id="completedCount">0</span></button>
         </div>
 
         <ul class="task-list" id="taskList"></ul>
@@ -59,8 +59,8 @@
           <div class="empty-icon">
             <svg viewBox="0 0 24 24"><path d="M8.5 12.2l2.2 2.2 5-5M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
           </div>
-          <h2>You're all clear</h2>
-          <p>Add a task to get started.</p>
+          <h2>Danh sách trống</h2>
+          <p>Thêm công việc để bắt đầu.</p>
         </div>
       </section>
     </main>
