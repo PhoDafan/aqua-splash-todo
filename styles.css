@@ -298,12 +298,13 @@ h1 {
   overflow-wrap: anywhere;
   font-size: 15px;
   font-weight: 600;
+  cursor: default;
 }
 
-.task-title:read-only { cursor: default; }
-.task-title:not(:read-only) {
+.task-title-editing {
   border-bottom: 2px solid var(--aqua);
   padding-bottom: 6px;
+  cursor: text;
 }
 
 .task-actions {

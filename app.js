@@ -51,7 +51,7 @@ function render() {
   taskList.innerHTML = visibleTasks.map((task) => `
     <li class="task-item ${task.completed ? "completed" : ""}" data-id="${task.id}">
       <button class="check-button" type="button" aria-label="${task.completed ? "Bo danh dau hoan thanh" : "Danh dau hoan thanh"}"></button>
-      <input class="task-title" value="${escapeHtml(task.title)}" readonly maxlength="120" aria-label="Ten cong viec" />
+      <span class="task-title">${escapeHtml(task.title)}</span>
       <div class="task-actions">
         <button class="action-button edit" type="button" aria-label="Sua">
           <svg viewBox="0 0 24 24"><path d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20Z"/></svg>
@@ -117,8 +117,14 @@ taskList.addEventListener("click", (event) => {
   }
 
   if (event.target.closest(".edit")) {
-    const input = item.querySelector(".task-title");
-    input.readOnly = false;
+    const titleElement = item.querySelector(".task-title");
+    const input = document.createElement("input");
+    input.className = "task-title task-title-editing";
+    input.value = task.title;
+    input.maxLength = 120;
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Ten cong viec");
+    titleElement.replaceWith(input);
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
   }
@@ -135,7 +141,6 @@ taskList.addEventListener("change", (event) => {
     return;
   }
   task.title = title;
-  event.target.readOnly = true;
   saveTasks();
   render();
   showToast("Task updated");
@@ -148,10 +153,7 @@ taskList.addEventListener("keydown", (event) => {
     event.target.blur();
   }
   if (event.key === "Escape") {
-    const item = event.target.closest(".task-item");
-    const task = tasks.find((entry) => entry.id === item.dataset.id);
-    event.target.value = task.title;
-    event.target.readOnly = true;
+    render();
   }
 });
 
