@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102f34" />
+    <title>Aqua Todo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.5 12.2l2.2 2.2 5-5M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+          </span>
+          <span>Aqua Todo</span>
+        </div>
+        <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Chuyen giao dien"></button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1>My Tasks</h1>
+        </div>
+        <div class="progress-card" aria-label="Tien do cong viec">
+          <div class="progress-ring" id="progressRing">
+            <span id="progressText">0%</span>
+          </div>
+          <div class="progress-copy">
+            <strong id="progressCount">0 of 0</strong>
+            <span>completed</span>
+          </div>
+        </div>
+      </section>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Ten cong viec</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="What needs to be done?" autocomplete="off" />
+        <button class="add-button" type="submit" aria-label="Them cong viec">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Task</span>
+        </button>
+      </form>
+
+      <section class="list-section">
+        <div class="filter-row" role="tablist" aria-label="Loc cong viec">
+          <button class="filter-button active" type="button" data-filter="all" role="tab">All <span id="allCount">0</span></button>
+          <button class="filter-button" type="button" data-filter="active" role="tab">Active <span id="activeCount">0</span></button>
+          <button class="filter-button" type="button" data-filter="completed" role="tab">Completed <span id="completedCount">0</span></button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M8.5 12.2l2.2 2.2 5-5M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+          </div>
+          <h2>You're all clear</h2>
+          <p>Add a task to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
