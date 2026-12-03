@@ -330,26 +330,66 @@ h1 {
 .task-description {
   min-width: 0;
   padding: 0 4px 5px;
-  color: var(--muted);
+  color: #557f81;
   overflow-wrap: anywhere;
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .task-description-editing {
+  width: 100%;
+  min-height: 58px;
   resize: vertical;
-  border: 0;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
   outline: 0;
   color: var(--ink);
-  background: transparent;
+  background: var(--surface);
   font-family: inherit;
+  padding: 8px 10px;
 }
 
 .task-title-editing {
   border-bottom: 2px solid var(--aqua);
   padding-bottom: 6px;
   cursor: text;
+}
+
+.task-item.editing {
+  align-items: flex-start;
+  padding: 12px;
+  border-color: rgba(72, 203, 208, 0.32);
+  background: rgba(223, 248, 246, 0.82);
+}
+
+.task-item.editing .task-actions {
+  align-self: center;
+  opacity: 1;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(135deg, #55cfd1, #20a2a7);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(39, 174, 178, 0.18);
+}
+
+.save-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .task-actions {
@@ -427,6 +467,8 @@ body.dark .progress-ring::after { background: #18383b; }
 body.dark .task-item, body.dark .progress-card { background: rgba(28, 67, 70, 0.72); }
 body.dark .filter-button span { background: #1b4143; }
 body.dark .task-form input::placeholder { color: #719393; }
+body.dark .task-description { color: #a5bfbe; }
+body.dark .task-item.editing { background: rgba(28, 67, 70, 0.92); }
 
 @media (max-width: 620px) {
   .app-shell { width: min(100% - 24px, 860px); padding-top: 12px; }

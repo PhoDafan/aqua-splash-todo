@@ -125,8 +125,10 @@ taskList.addEventListener("click", (event) => {
   }
 
   if (event.target.closest(".edit")) {
+    item.classList.add("editing");
     const titleElement = item.querySelector(".task-title");
     const descriptionElement = item.querySelector(".task-description");
+    const taskActions = item.querySelector(".task-actions");
     const titleInput = document.createElement("input");
     titleInput.className = "task-title task-title-editing";
     titleInput.value = task.title;
@@ -148,28 +150,31 @@ taskList.addEventListener("click", (event) => {
     } else {
       item.querySelector(".task-content").appendChild(descriptionInput);
     }
+    taskActions.innerHTML = `
+      <button class="save-button" type="button" aria-label="Lưu công việc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5V3Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
+        <span>Lưu</span>
+      </button>
+    `;
     titleInput.focus();
     titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
   }
-});
 
-taskList.addEventListener("change", (event) => {
-  if (!event.target.matches(".task-title-editing") && !event.target.matches(".task-description-editing")) return;
-  const item = event.target.closest(".task-item");
-  const task = tasks.find((entry) => entry.id === item.dataset.id);
-  if (event.target.matches(".task-title-editing")) {
-    const title = event.target.value.trim();
+  if (event.target.closest(".save-button")) {
+    const titleInput = item.querySelector(".task-title-editing");
+    const descriptionInput = item.querySelector(".task-description-editing");
+    const title = titleInput.value.trim();
     if (!title) {
-      event.target.value = task.title;
+      titleInput.focus();
       showToast("Tên công việc không được để trống");
       return;
     }
     task.title = title;
-  } else {
-    task.description = event.target.value.trim();
+    task.description = descriptionInput.value.trim();
+    saveTasks();
+    render();
+    showToast("Đã cập nhật công việc");
   }
-  saveTasks();
-  showToast("Đã cập nhật công việc");
 });
 
 taskList.addEventListener("keydown", (event) => {
