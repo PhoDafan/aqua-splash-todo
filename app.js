@@ -81,6 +81,24 @@ function render() {
   document.querySelector("#completedCount").textContent = completed;
 }
 
+function saveOpenEditors() {
+  const editingItems = taskList.querySelectorAll(".task-item.editing");
+  if (!editingItems.length) return;
+
+  editingItems.forEach((item) => {
+    const task = tasks.find((entry) => entry.id === item.dataset.id);
+    if (!task) return;
+
+    const title = item.querySelector(".task-title-editing").value.trim();
+    const description = item.querySelector(".task-description-editing").value.trim();
+    if (title) task.title = title;
+    task.description = description;
+  });
+
+  saveTasks();
+  render();
+}
+
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const title = taskInput.value.trim();
@@ -105,7 +123,7 @@ taskForm.addEventListener("submit", (event) => {
 });
 
 taskList.addEventListener("click", (event) => {
-  const item = event.target.closest(".task-item");
+  let item = event.target.closest(".task-item");
   if (!item) return;
   const task = tasks.find((entry) => entry.id === item.dataset.id);
   if (!task) return;
@@ -125,6 +143,12 @@ taskList.addEventListener("click", (event) => {
   }
 
   if (event.target.closest(".edit")) {
+    const taskId = task.id;
+    saveOpenEditors();
+    item = Array.from(taskList.querySelectorAll(".task-item"))
+      .find((entry) => entry.dataset.id === taskId);
+    if (!item) return;
+
     item.classList.add("editing");
     const titleElement = item.querySelector(".task-title");
     const descriptionElement = item.querySelector(".task-description");
