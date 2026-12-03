@@ -185,7 +185,26 @@ h1 {
   font-size: 15px;
 }
 
-.task-form input::placeholder { color: #91a9a9; }
+.task-fields {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.task-form textarea {
+  min-height: 44px;
+  resize: vertical;
+  border: 0;
+  border-top: 1px solid var(--line);
+  outline: 0;
+  padding: 10px 16px 4px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+}
+
+.task-form input::placeholder, .task-form textarea::placeholder { color: #91a9a9; }
 
 .add-button {
   display: flex;
@@ -269,6 +288,13 @@ h1 {
   text-decoration-thickness: 1.5px;
 }
 
+.task-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
 .check-button {
   flex: 0 0 auto;
   width: 26px;
@@ -289,7 +315,6 @@ h1 {
 }
 
 .task-title {
-  flex: 1;
   min-width: 0;
   border: 0;
   outline: 0;
@@ -300,6 +325,25 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   cursor: default;
+}
+
+.task-description {
+  min-width: 0;
+  padding: 0 4px 5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.task-description-editing {
+  resize: vertical;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-family: inherit;
 }
 
 .task-title-editing {

@@ -43,8 +43,12 @@
       </section>
 
       <form class="task-form" id="taskForm">
-        <label class="sr-only" for="taskInput">Tên công việc</label>
-        <input id="taskInput" type="text" maxlength="120" placeholder="Công việc cần làm là gì?" autocomplete="off" />
+        <div class="task-fields">
+          <label class="sr-only" for="taskInput">Tên công việc</label>
+          <input id="taskInput" type="text" maxlength="120" placeholder="Công việc cần làm là gì?" autocomplete="off" />
+          <label class="sr-only" for="taskDescription">Mô tả công việc</label>
+          <textarea id="taskDescription" maxlength="300" rows="2" placeholder="Mô tả công việc (không bắt buộc)" autocomplete="off"></textarea>
+        </div>
         <button class="add-button" type="submit" aria-label="Thêm công việc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Thêm Việc</span>

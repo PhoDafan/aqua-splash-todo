@@ -3,6 +3,7 @@ const THEME_KEY = "aqua-todo.theme";
 
 const taskForm = document.querySelector("#taskForm");
 const taskInput = document.querySelector("#taskInput");
+const taskDescription = document.querySelector("#taskDescription");
 const taskList = document.querySelector("#taskList");
 const emptyState = document.querySelector("#emptyState");
 const filterButtons = document.querySelectorAll(".filter-button");
@@ -18,7 +19,8 @@ let toastTimer;
 
 function loadTasks() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return savedTasks.map((task) => ({ ...task, description: task.description || "" }));
   } catch {
     return [];
   }
@@ -51,7 +53,10 @@ function render() {
   taskList.innerHTML = visibleTasks.map((task) => `
     <li class="task-item ${task.completed ? "completed" : ""}" data-id="${task.id}">
       <button class="check-button" type="button" aria-label="${task.completed ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành"}"></button>
-      <span class="task-title">${escapeHtml(task.title)}</span>
+      <div class="task-content">
+        <span class="task-title">${escapeHtml(task.title)}</span>
+        ${task.description ? `<span class="task-description">${escapeHtml(task.description)}</span>` : ""}
+      </div>
       <div class="task-actions">
         <button class="action-button edit" type="button" aria-label="Sửa">
           <svg viewBox="0 0 24 24"><path d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20Z"/></svg>
@@ -84,13 +89,16 @@ taskForm.addEventListener("submit", (event) => {
     showToast("Vui lòng nhập công việc");
     return;
   }
+  const description = taskDescription.value.trim();
 
   tasks.unshift({
     id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
     title,
+    description,
     completed: false,
   });
   taskInput.value = "";
+  taskDescription.value = "";
   saveTasks();
   render();
   showToast("Đã thêm công việc");
@@ -118,39 +126,71 @@ taskList.addEventListener("click", (event) => {
 
   if (event.target.closest(".edit")) {
     const titleElement = item.querySelector(".task-title");
-    const input = document.createElement("input");
-    input.className = "task-title task-title-editing";
-    input.value = task.title;
-    input.maxLength = 120;
-    input.autocomplete = "off";
-    input.setAttribute("aria-label", "Tên công việc");
-    titleElement.replaceWith(input);
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
+    const descriptionElement = item.querySelector(".task-description");
+    const titleInput = document.createElement("input");
+    titleInput.className = "task-title task-title-editing";
+    titleInput.value = task.title;
+    titleInput.maxLength = 120;
+    titleInput.autocomplete = "off";
+    titleInput.setAttribute("aria-label", "Tên công việc");
+
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.className = "task-description task-description-editing";
+    descriptionInput.value = task.description || "";
+    descriptionInput.maxLength = 300;
+    descriptionInput.rows = 2;
+    descriptionInput.autocomplete = "off";
+    descriptionInput.setAttribute("aria-label", "Mô tả công việc");
+
+    titleElement.replaceWith(titleInput);
+    if (descriptionElement) {
+      descriptionElement.replaceWith(descriptionInput);
+    } else {
+      item.querySelector(".task-content").appendChild(descriptionInput);
+    }
+    titleInput.focus();
+    titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
   }
 });
 
 taskList.addEventListener("change", (event) => {
-  if (!event.target.matches(".task-title")) return;
+  if (!event.target.matches(".task-title-editing") && !event.target.matches(".task-description-editing")) return;
   const item = event.target.closest(".task-item");
   const task = tasks.find((entry) => entry.id === item.dataset.id);
-  const title = event.target.value.trim();
-  if (!title) {
-    event.target.value = task.title;
-    showToast("Tên công việc không được để trống");
-    return;
+  if (event.target.matches(".task-title-editing")) {
+    const title = event.target.value.trim();
+    if (!title) {
+      event.target.value = task.title;
+      showToast("Tên công việc không được để trống");
+      return;
+    }
+    task.title = title;
+  } else {
+    task.description = event.target.value.trim();
   }
-  task.title = title;
   saveTasks();
-  render();
   showToast("Đã cập nhật công việc");
 });
 
 taskList.addEventListener("keydown", (event) => {
-  if (!event.target.matches(".task-title")) return;
-  if (event.key === "Enter") {
+  if (!event.target.matches(".task-title-editing") && !event.target.matches(".task-description-editing")) return;
+  if (event.key === "Enter" && event.target.matches(".task-title-editing")) {
     event.preventDefault();
-    event.target.blur();
+    const item = event.target.closest(".task-item");
+    const task = tasks.find((entry) => entry.id === item.dataset.id);
+    const titleInput = item.querySelector(".task-title-editing");
+    const descriptionInput = item.querySelector(".task-description-editing");
+    const title = titleInput.value.trim();
+    if (!title) {
+      titleInput.value = task.title;
+      showToast("Tên công việc không được để trống");
+      return;
+    }
+    task.title = title;
+    task.description = descriptionInput.value.trim();
+    saveTasks();
+    render();
+    showToast("Đã cập nhật công việc");
   }
   if (event.key === "Escape") {
     render();
