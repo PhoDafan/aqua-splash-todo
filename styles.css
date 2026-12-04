@@ -204,6 +204,38 @@ h1 {
   font-size: 13px;
 }
 
+.deadline-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  padding: 6px 16px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deadline-field svg {
+  width: 17px;
+  fill: none;
+  stroke: var(--aqua-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deadline-field input {
+  height: 34px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 12px;
+}
+
 .task-form input::placeholder, .task-form textarea::placeholder { color: #91a9a9; }
 
 .add-button {
@@ -334,6 +366,44 @@ h1 {
   overflow-wrap: anywhere;
   font-size: 14px;
   line-height: 1.5;
+}
+
+.task-deadline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin: 2px 4px 3px;
+  color: var(--aqua-deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.task-deadline svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.task-deadline.overdue {
+  color: #c95f58;
+}
+
+.task-deadline-editing {
+  width: 220px;
+  max-width: 100%;
+  min-height: 38px;
+  margin: 4px 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 13px;
 }
 
 .task-description-editing {
@@ -483,6 +553,8 @@ body.dark .task-item.editing { background: rgba(28, 67, 70, 0.92); }
   .progress-card { padding-right: 8px; }
   .progress-copy { display: none; }
   .task-form { align-items: stretch; }
+  .deadline-field { flex-wrap: wrap; padding-bottom: 6px; }
+  .deadline-field input { width: 100%; margin-left: 25px; }
   .add-button { width: 52px; }
   .add-button span { display: none; }
   .task-actions { opacity: 1; }

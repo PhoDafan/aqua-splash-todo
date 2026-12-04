@@ -6,6 +6,7 @@ Một ứng dụng to-do list đơn giản với giao diện Aqua Splash.
 
 - Thêm công việc
 - Thêm mô tả cho công việc
+- Thêm hạn hoàn thành cho công việc
 - Sửa công việc
 - Xóa công việc
 - Đánh dấu hoàn thành

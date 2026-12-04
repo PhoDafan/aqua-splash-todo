@@ -48,6 +48,11 @@
           <input id="taskInput" type="text" maxlength="120" placeholder="Công việc cần làm là gì?" autocomplete="off" />
           <label class="sr-only" for="taskDescription">Mô tả công việc</label>
           <textarea id="taskDescription" maxlength="300" rows="2" placeholder="Mô tả công việc (không bắt buộc)" autocomplete="off"></textarea>
+          <label class="deadline-field" for="taskDeadline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+            <span>Hạn hoàn thành</span>
+            <input id="taskDeadline" type="datetime-local" />
+          </label>
         </div>
         <button class="add-button" type="submit" aria-label="Thêm công việc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>

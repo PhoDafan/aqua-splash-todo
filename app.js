@@ -4,6 +4,7 @@ const THEME_KEY = "aqua-todo.theme";
 const taskForm = document.querySelector("#taskForm");
 const taskInput = document.querySelector("#taskInput");
 const taskDescription = document.querySelector("#taskDescription");
+const taskDeadline = document.querySelector("#taskDeadline");
 const taskList = document.querySelector("#taskList");
 const emptyState = document.querySelector("#emptyState");
 const filterButtons = document.querySelectorAll(".filter-button");
@@ -20,7 +21,11 @@ let toastTimer;
 function loadTasks() {
   try {
     const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    return savedTasks.map((task) => ({ ...task, description: task.description || "" }));
+    return savedTasks.map((task) => ({
+      ...task,
+      description: task.description || "",
+      deadline: task.deadline || "",
+    }));
   } catch {
     return [];
   }
@@ -43,6 +48,25 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
+function formatDeadline(deadline) {
+  if (!deadline) return "";
+  const date = new Date(deadline);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("vi-VN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function isOverdue(task) {
+  if (!task.deadline || task.completed) return false;
+  const deadline = new Date(task.deadline);
+  return !Number.isNaN(deadline.getTime()) && deadline.getTime() < Date.now();
+}
+
 function render() {
   const visibleTasks = tasks.filter((task) => {
     if (currentFilter === "active") return !task.completed;
@@ -56,6 +80,12 @@ function render() {
       <div class="task-content">
         <span class="task-title">${escapeHtml(task.title)}</span>
         ${task.description ? `<span class="task-description">${escapeHtml(task.description)}</span>` : ""}
+        ${task.deadline ? `
+          <span class="task-deadline ${isOverdue(task) ? "overdue" : ""}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+            <span>${escapeHtml(formatDeadline(task.deadline))}${isOverdue(task) ? " - Đã quá hạn" : ""}</span>
+          </span>
+        ` : ""}
       </div>
       <div class="task-actions">
         <button class="action-button edit" type="button" aria-label="Sửa">
@@ -91,8 +121,10 @@ function saveOpenEditors() {
 
     const title = item.querySelector(".task-title-editing").value.trim();
     const description = item.querySelector(".task-description-editing").value.trim();
+    const deadline = item.querySelector(".task-deadline-editing").value;
     if (title) task.title = title;
     task.description = description;
+    task.deadline = deadline;
   });
 
   saveTasks();
@@ -108,15 +140,18 @@ taskForm.addEventListener("submit", (event) => {
     return;
   }
   const description = taskDescription.value.trim();
+  const deadline = taskDeadline.value;
 
   tasks.unshift({
     id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
     title,
     description,
+    deadline,
     completed: false,
   });
   taskInput.value = "";
   taskDescription.value = "";
+  taskDeadline.value = "";
   saveTasks();
   render();
   showToast("Đã thêm công việc");
@@ -152,6 +187,7 @@ taskList.addEventListener("click", (event) => {
     item.classList.add("editing");
     const titleElement = item.querySelector(".task-title");
     const descriptionElement = item.querySelector(".task-description");
+    const deadlineElement = item.querySelector(".task-deadline");
     const taskActions = item.querySelector(".task-actions");
     const titleInput = document.createElement("input");
     titleInput.className = "task-title task-title-editing";
@@ -168,11 +204,23 @@ taskList.addEventListener("click", (event) => {
     descriptionInput.autocomplete = "off";
     descriptionInput.setAttribute("aria-label", "Mô tả công việc");
 
+    const deadlineInput = document.createElement("input");
+    deadlineInput.className = "task-deadline-editing";
+    deadlineInput.type = "datetime-local";
+    deadlineInput.value = task.deadline || "";
+    deadlineInput.min = taskDeadline.min;
+    deadlineInput.setAttribute("aria-label", "Hạn hoàn thành");
+
     titleElement.replaceWith(titleInput);
     if (descriptionElement) {
       descriptionElement.replaceWith(descriptionInput);
     } else {
       item.querySelector(".task-content").appendChild(descriptionInput);
+    }
+    if (deadlineElement) {
+      deadlineElement.replaceWith(deadlineInput);
+    } else {
+      item.querySelector(".task-content").appendChild(deadlineInput);
     }
     taskActions.hidden = true;
     const editControls = document.createElement("div");
@@ -191,6 +239,7 @@ taskList.addEventListener("click", (event) => {
   if (event.target.closest(".save-button")) {
     const titleInput = item.querySelector(".task-title-editing");
     const descriptionInput = item.querySelector(".task-description-editing");
+    const deadlineInput = item.querySelector(".task-deadline-editing");
     const title = titleInput.value.trim();
     if (!title) {
       titleInput.focus();
@@ -199,6 +248,7 @@ taskList.addEventListener("click", (event) => {
     }
     task.title = title;
     task.description = descriptionInput.value.trim();
+    task.deadline = deadlineInput.value;
     saveTasks();
     render();
     showToast("Đã cập nhật công việc");
@@ -206,13 +256,18 @@ taskList.addEventListener("click", (event) => {
 });
 
 taskList.addEventListener("keydown", (event) => {
-  if (!event.target.matches(".task-title-editing") && !event.target.matches(".task-description-editing")) return;
+  if (
+    !event.target.matches(".task-title-editing") &&
+    !event.target.matches(".task-description-editing") &&
+    !event.target.matches(".task-deadline-editing")
+  ) return;
   if (event.key === "Enter" && event.target.matches(".task-title-editing")) {
     event.preventDefault();
     const item = event.target.closest(".task-item");
     const task = tasks.find((entry) => entry.id === item.dataset.id);
     const titleInput = item.querySelector(".task-title-editing");
     const descriptionInput = item.querySelector(".task-description-editing");
+    const deadlineInput = item.querySelector(".task-deadline-editing");
     const title = titleInput.value.trim();
     if (!title) {
       titleInput.value = task.title;
@@ -221,6 +276,7 @@ taskList.addEventListener("keydown", (event) => {
     }
     task.title = title;
     task.description = descriptionInput.value.trim();
+    task.deadline = deadlineInput.value;
     saveTasks();
     render();
     showToast("Đã cập nhật công việc");
@@ -254,4 +310,8 @@ const today = new Intl.DateTimeFormat("vi-VN", {
   month: "long",
 }).format(new Date());
 document.querySelector("#todayLabel").textContent = today;
+
+const now = new Date();
+now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+taskDeadline.min = now.toISOString().slice(0, 16);
 render();
