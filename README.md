@@ -1,6 +1,10 @@
 # Aqua Todo
 
+**[Xem bản demo trực tuyến](https://phodafan.github.io/aqua-splash-todo/)**
+
 Aqua Todo là ứng dụng quản lý công việc cá nhân chạy trực tiếp trên trình duyệt, được thiết kế theo phong cách Aqua Splash với giao diện gọn gàng, màu sắc dịu mắt và hỗ trợ cả máy tính lẫn điện thoại. Ứng dụng giúp bạn ghi lại việc cần làm, đặt hạn hoàn thành và theo dõi tiến độ mà không cần tạo tài khoản hay kết nối máy chủ.
+
+![Ảnh chụp giao diện Aqua Todo](assets/aqua-todo-preview.png)
 
 ## Chức năng
 
